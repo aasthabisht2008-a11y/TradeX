@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradeX - Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main>
+<div class="narrow stack" style="margin:0">
+  <div class="card"><h3>Account</h3>
+    <div style="font-size:18px;font-weight:700" id="uname"></div>
+    <div class="mono" style="color:var(--warn)" id="accid"></div>
+    <p class="muted profile-note">Account identity is managed by the trading service.</p></div>
+  <div class="card"><h3>Trading Summary</h3>
+    <div id="profSummary"><div class="skeleton"></div></div></div>
+  <div class="card"><h3>Contact details</h3>
+    <div class="field"><label for="pname">Name</label><input id="pname" maxlength="80" autocomplete="name"></div>
+    <div class="field"><label for="pemail">Email</label><input id="pemail" type="email" maxlength="254" autocomplete="email"></div>
+    <div class="field"><label for="pphone">Phone</label><input id="pphone" type="tel" maxlength="30" autocomplete="tel"></div>
+    <button class="btn" id="saveProfile">Save details</button>
+    <p class="muted profile-note">Contact details are saved only in this browser and are not sent to the backend.</p></div>
+  <div class="card"><h3>Change password</h3>
+    <div class="field"><label for="oldp">Current password</label><div class="password-input">
+      <input id="oldp" type="password" autocomplete="current-password">
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="oldp" aria-pressed="false">
+        <svg class="eye-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.5 14.5 0 0 1-3.2 4.1M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 3.2-.5"/></svg>
+      </button>
+    </div></div>
+    <div class="field"><label for="newp">New password</label><div class="password-input">
+      <input id="newp" type="password" autocomplete="new-password">
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="newp" aria-pressed="false">
+        <svg class="eye-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.5 14.5 0 0 1-3.2 4.1M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 3.2-.5"/></svg>
+      </button>
+    </div></div>
+    <button class="btn" id="upd">Update password</button></div>
+  <button class="btn sell" id="logout2">Logout</button>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/profile.js"></script>
+</body>
+</html>

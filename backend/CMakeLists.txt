@@ -1,0 +1,38 @@
+# Alternative to the Makefile.  mkdir build && cd build && cmake .. && cmake --build . && ./tradex --web ../../frontend --data ../data
+# (The Makefile is the tested route; this file is provided for Visual Studio / CLion / VS Code CMake users.)
+cmake_minimum_required(VERSION 3.16)
+project(TradeX LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD 11)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(Threads REQUIRED)
+find_package(SQLite3 REQUIRED)
+
+# Data structures in C
+add_library(c_ds STATIC c_ds/dlist.c c_ds/hashtable.c c_ds/sorted_list.c c_ds/sha256.c)
+target_include_directories(c_ds PUBLIC c_ds)
+
+# Everything in C++ except main()
+file(GLOB CORE_SRC CONFIGURE_DEPENDS src/book/*.cpp src/engine/*.cpp src/auth/*.cpp src/bots/*.cpp src/persistence/*.cpp src/api/*.cpp)
+add_library(tradex_core STATIC ${CORE_SRC})
+target_include_directories(tradex_core PUBLIC src)
+target_include_directories(tradex_core SYSTEM PUBLIC third_party)   # cpp-httplib and nlohmann/json (single headers)
+target_link_libraries(tradex_core PUBLIC c_ds Threads::Threads SQLite::SQLite3)
+if(WIN32)
+  target_link_libraries(tradex_core PUBLIC ws2_32 psapi)
+endif()
+
+add_executable(tradex src/main.cpp)
+target_link_libraries(tradex PRIVATE tradex_core)
+
+enable_testing()
+foreach(t test_ds test_engine test_services bench)
+  add_executable(${t} tests/${t}.cpp)
+  target_link_libraries(${t} PRIVATE tradex_core)
+endforeach()
+foreach(t test_ds test_engine test_services)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
